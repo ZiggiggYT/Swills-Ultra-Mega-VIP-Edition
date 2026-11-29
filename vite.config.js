@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 // Strict Content-Security-Policy for the packaged app. Only added to production
 // builds, because Vite's dev server injects an inline hot-reload script.
 const csp = {
-  name: 'framefree-csp',
+  name: 'shills-csp',
   apply: 'build',
   transformIndexHtml: () => [
     {

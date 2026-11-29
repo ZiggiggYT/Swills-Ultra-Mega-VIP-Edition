@@ -4,7 +4,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 const call = (channel) => (...args) => ipcRenderer.invoke(channel, ...args);
 
-contextBridge.exposeInMainWorld('framefree', {
+contextBridge.exposeInMainWorld('shills', {
   systemInfo: call('system:info'),
   systemStats: call('system:stats'),
   ping: call('net:ping'),

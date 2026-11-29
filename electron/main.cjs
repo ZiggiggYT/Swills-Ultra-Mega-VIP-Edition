@@ -246,7 +246,7 @@ function createWindow() {
     minWidth: 1000,
     minHeight: 660,
     backgroundColor: '#0b0f17',
-    title: 'FrameFree',
+    title: 'Shills',
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),

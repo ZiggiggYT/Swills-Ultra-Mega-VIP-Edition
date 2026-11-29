@@ -152,7 +152,7 @@ export default function Dashboard({ tweaks, loading, loadError, refresh, toast, 
             </>
           }
         >
-          <p>FrameFree will create a Windows restore point, then apply these {pending.length} recommended tweaks:</p>
+          <p>Shills will create a Windows restore point, then apply these {pending.length} recommended tweaks:</p>
           <ul className="checklist">
             {pending.map((t) => (
               <li key={t.id}>{t.name}</li>

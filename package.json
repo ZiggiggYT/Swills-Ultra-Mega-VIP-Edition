@@ -1,10 +1,10 @@
 {
-  "name": "framefree",
+  "name": "shills",
   "version": "0.1.0",
   "private": true,
-  "description": "FrameFree - a free, open-source PC gaming optimizer for Windows",
+  "description": "Shills - a free, open-source PC gaming optimizer for Windows",
   "main": "electron/main.cjs",
-  "author": "FrameFree contributors",
+  "author": "Shills contributors",
   "license": "MIT",
   "scripts": {
     "dev": "concurrently -k -n vite,electron \"vite\" \"wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
@@ -14,8 +14,8 @@
     "dist": "vite build && electron-builder --win"
   },
   "build": {
-    "appId": "app.framefree.optimizer",
-    "productName": "FrameFree",
+    "appId": "app.shills.optimizer",
+    "productName": "Shills",
     "files": [
       "dist/**",
       "electron/**",

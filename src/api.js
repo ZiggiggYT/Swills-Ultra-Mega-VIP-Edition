@@ -2,7 +2,7 @@
 // browser (npm run dev:web) there is no bridge, so a simulated "demo mode"
 // backend is used instead and nothing on the PC is touched.
 
-const bridge = typeof window !== 'undefined' ? window.framefree : undefined;
+const bridge = typeof window !== 'undefined' ? window.shills : undefined;
 export const isDemo = !bridge;
 
 function unwrap(promise) {

@@ -1,4 +1,4 @@
-# FrameFree
+# Shills
 
 A **free, open-source PC gaming optimizer for Windows**. Boost FPS, cut input lag and steady your ping with one click. No licence and no subscription.
 
@@ -25,7 +25,7 @@ Tweaks marked **Recommended** are the ones *Boost All* applies. The others are o
 
 ## How undo works
 
-Before a tweak changes anything, FrameFree reads the current value of every registry setting it touches, or notes that the setting didn't exist, and saves it to `%APPDATA%\FrameFree\backups.json`. Turning the tweak off writes those exact originals back, or deletes values that didn't exist before. The power-plan tweak remembers which plan you were on. *Boost All* also creates a Windows System Restore point first.
+Before a tweak changes anything, Shills reads the current value of every registry setting it touches, or notes that the setting didn't exist, and saves it to `%APPDATA%\Shills\backups.json`. Turning the tweak off writes those exact originals back, or deletes values that didn't exist before. The power-plan tweak remembers which plan you were on. *Boost All* also creates a Windows System Restore point first.
 
 ## Run it (on Windows)
 
@@ -41,7 +41,7 @@ Development mode with hot reload. Run this from a terminal opened **as Administr
 npm run dev
 ```
 
-Build an installer (`release/FrameFree Setup x.y.z.exe`). The installed app asks for admin rights automatically:
+Build an installer (`release/Shills Setup x.y.z.exe`). The installed app asks for admin rights automatically:
 
 ```bash
 npm run dist
@@ -56,7 +56,7 @@ npm run dist
 ```
 electron/
   main.cjs        window + IPC handlers (system info, ping, tweaks, games, cleanup)
-  preload.cjs     safe bridge exposed to the UI as window.framefree
+  preload.cjs     safe bridge exposed to the UI as window.shills
   engine.cjs      apply / revert / state-check + backups
   powershell.cjs  runs PowerShell scripts, registry helper functions
   tweaks.cjs      the tweak, action and per-game tweak catalogue  <- add tweaks here
@@ -92,10 +92,10 @@ For anything that isn't a registry value, use `type: 'script'` with `check`, `ap
 ## Honest notes
 
 - FPS gains depend heavily on the PC. A clean, well-configured Windows install may see little change. A cluttered one, a laptop on a power-saving plan, or a PC with Game DVR recording in the background often improves noticeably. Measure before and after in the games you actually play.
-- FrameFree does not overclock, install drivers, or touch game files or anti-cheat.
+- Shills does not overclock, install drivers, or touch game files or anti-cheat.
 - Use at your own risk. That's why the restore point and undo exist.
 
-FrameFree is an independent project and is not affiliated with any other optimizer.
+Shills is an independent project and is not affiliated with any other optimizer.
 
 ## License
 

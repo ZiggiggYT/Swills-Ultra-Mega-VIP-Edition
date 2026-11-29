@@ -76,9 +76,9 @@ export default function App() {
     <div className="app">
       <aside className="sidebar">
         <div className="brand">
-          <div className="logo">FF</div>
+          <div className="logo">S</div>
           <div>
-            <strong>FrameFree</strong>
+            <strong>Shills</strong>
             <span>Free PC optimizer</span>
           </div>
         </div>

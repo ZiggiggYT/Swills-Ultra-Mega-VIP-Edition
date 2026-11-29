@@ -261,7 +261,7 @@ const actions = [
     description: 'Saves a Windows System Restore point so you can roll back everything if anything goes wrong.',
     script: `
       try { Enable-ComputerRestore -Drive "$env:SystemDrive\\" } catch {}
-      Checkpoint-Computer -Description 'FrameFree' -RestorePointType 'MODIFY_SETTINGS'
+      Checkpoint-Computer -Description 'Shills' -RestorePointType 'MODIFY_SETTINGS'
       'Restore point created (Windows allows one every 24 hours, extra requests are skipped).'
     `,
   },

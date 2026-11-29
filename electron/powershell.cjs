@@ -59,10 +59,10 @@ function psLit(v) {
 
 function run(script, { timeout = 120000 } = {}) {
   if (process.platform !== 'win32') {
-    return Promise.reject(new Error('FrameFree system tweaks only work on Windows.'));
+    return Promise.reject(new Error('Shills system tweaks only work on Windows.'));
   }
   if (!scriptDir) throw new Error('powershell.init() was not called');
-  const file = path.join(scriptDir, `ff-${crypto.randomBytes(6).toString('hex')}.ps1`);
+  const file = path.join(scriptDir, `shills-${crypto.randomBytes(6).toString('hex')}.ps1`);
   // UTF-8 with BOM so Windows PowerShell 5.1 reads non-ASCII paths correctly.
   fs.writeFileSync(file, '﻿' + PRELUDE + '\n' + script, 'utf8');
   return new Promise((resolve, reject) => {

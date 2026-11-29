@@ -12,7 +12,7 @@ export default function Settings({ tweaks, refresh, toast }) {
     setWorking(true);
     try {
       await api.revertAll();
-      toast('All FrameFree changes have been undone. Restart your PC to finish.');
+      toast('All Shills changes have been undone. Restart your PC to finish.');
     } catch (e) {
       toast(e.message, 'bad');
     } finally {
@@ -31,13 +31,13 @@ export default function Settings({ tweaks, refresh, toast }) {
 
   return (
     <>
-      <PageHeader title="Settings" subtitle="Undo changes and learn what FrameFree does." />
+      <PageHeader title="Settings" subtitle="Undo changes and learn what Shills does." />
 
       <section className="grid-2">
         <div className="card">
           <h3 className="card-title">Undo everything</h3>
           <p className="muted">
-            Puts every setting FrameFree changed back to exactly what it was before ({changed} system tweak{changed === 1 ? '' : 's'} currently changed, plus any per-game tweaks).
+            Puts every setting Shills changed back to exactly what it was before ({changed} system tweak{changed === 1 ? '' : 's'} currently changed, plus any per-game tweaks).
           </p>
           <button className="btn danger" disabled={working} onClick={() => setConfirm(true)}>
             {working ? 'Reverting…' : 'Revert all changes'}
@@ -45,7 +45,7 @@ export default function Settings({ tweaks, refresh, toast }) {
         </div>
         <div className="card">
           <h3 className="card-title">Backups</h3>
-          <p className="muted">Original values are saved to backups.json in FrameFree's data folder before anything is changed.</p>
+          <p className="muted">Original values are saved to backups.json in Shills' data folder before anything is changed.</p>
           <button className="btn ghost" onClick={openData} disabled={isDemo}>
             Open data folder
           </button>
@@ -53,9 +53,9 @@ export default function Settings({ tweaks, refresh, toast }) {
       </section>
 
       <div className="card about">
-        <h3 className="card-title">About FrameFree</h3>
+        <h3 className="card-title">About Shills</h3>
         <p>
-          FrameFree is a free, open-source gaming optimizer. It only uses standard, documented Windows settings (power plans, registry
+          Shills is a free, open-source gaming optimizer. It only uses standard, documented Windows settings (power plans, registry
           options, Game Mode and so on). It never installs drivers, overclocks hardware or touches anti-cheat. Every tweak is reversible.
         </p>
         <p className="muted">
@@ -79,7 +79,7 @@ export default function Settings({ tweaks, refresh, toast }) {
             </>
           }
         >
-          <p>This restores every setting FrameFree changed to its original value.</p>
+          <p>This restores every setting Shills changed to its original value.</p>
         </Modal>
       )}
     </>
