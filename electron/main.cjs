@@ -269,6 +269,35 @@ function createWindow() {
   }
 }
 
+// The portable build has no installer to request admin rights, so ask for
+// them ourselves: relaunch elevated via a UAC prompt. If the user says no,
+// carry on without admin (the dashboard then shows "Not running as admin").
+function isAdmin() {
+  try {
+    require('child_process').execFileSync('net', ['session'], { stdio: 'ignore', windowsHide: true });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function relaunchAsAdmin() {
+  const { spawnSync } = require('child_process');
+  const args = process.argv.slice(1).map((a) => `'${a.replace(/'/g, "''")}'`).join(',');
+  const cmd =
+    `Start-Process -FilePath '${process.execPath.replace(/'/g, "''")}' -Verb RunAs` +
+    (args ? ` -ArgumentList ${args}` : '');
+  const r = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', cmd], { windowsHide: true });
+  return r.status === 0;
+}
+
+if (process.platform === 'win32' && app.isPackaged && !process.argv.includes('--no-elevate') && !isAdmin()) {
+  if (relaunchAsAdmin()) {
+    app.exit(0);
+    return;
+  }
+}
+
 app.whenReady().then(() => {
   dataDir = app.getPath('userData');
   gamesFile = path.join(dataDir, 'games.json');
